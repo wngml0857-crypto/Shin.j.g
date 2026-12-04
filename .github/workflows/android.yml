@@ -17,9 +17,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ""
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: JukkuGallery-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
